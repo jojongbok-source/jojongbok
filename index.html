@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>조종복 | JB — 현장을 이해하고, 기술을 연결하고, AI와 함께 생각하는 사람</title>
+  <meta name="description" content="프로그래머로 시작해 건축·시공·BIM·전기자재 영업으로 활동 영역을 넓혀왔고, 지금은 니온(Neooen)과 함께 경험과 기록을 새로운 일로 연결하고 있습니다.">
+  <meta property="og:title" content="조종복 | JB">
+  <meta property="og:description" content="현장을 이해하고, 기술을 연결하고, AI와 함께 생각하는 사람">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --paper: #efeee7;
+      --paper-line: #dcd9cd;
+      --grid-line: rgba(90,95,80,0.05);
+      --card: #f7f6f1;
+      --ink: #23262b;
+      --ink-soft: #5b5f66;
+      --ink-faint: #8b8f92;
+      --accent: #2f5645;
+      --accent-soft: #6e9483;
+      --rule: #c9d1cb;
+
+      --font-serif: 'IBM Plex Serif', ui-serif, Georgia, serif;
+      --font-sans: 'IBM Plex Sans', 'IBM Plex Sans KR', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+    }
+
+    html[data-theme="dark"]{
+      --paper: #181a18;
+      --paper-line: #2d312d;
+      --grid-line: rgba(200,210,195,0.04);
+      --card: #212421;
+      --ink: #e8e7e1;
+      --ink-soft: #b2b5ad;
+      --ink-faint: #7b7f78;
+      --accent: #7ab399;
+      --accent-soft: #52826c;
+      --rule: #343b36;
+    }
+
+    *, *::before, *::after{ box-sizing: border-box; }
+    html{ scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce){ html{ scroll-behavior: auto; } }
+
+    body{
+      margin: 0;
+      background-color: var(--paper);
+      background-image:
+        repeating-linear-gradient(0deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 28px),
+        repeating-linear-gradient(90deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 28px);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3{
+      font-family: var(--font-serif);
+      font-weight: 600;
+      text-wrap: balance;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    p{ margin: 0; }
+    a{ color: var(--accent); text-decoration-color: rgba(47,86,69,0.45); text-underline-offset: 3px; }
+    a:hover{ text-decoration-color: var(--accent); }
+    a:focus-visible, button:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .container{
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 44px);
+    }
+    .prose{ max-width: 620px; }
+
+    /* ---------- Top Utility Bar ---------- */
+    .topbar{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: clamp(28px, 5vw, 48px);
+    }
+    .doc-meta{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      color: var(--ink-faint);
+      border: 1px solid var(--paper-line);
+      background: var(--card);
+      padding: 9px 15px;
+      border-radius: 3px;
+      width: fit-content;
+    }
+    .doc-meta span b{ color: var(--ink-soft); font-weight: 500; }
+
+    .utility-actions{
+      display: flex;
+      gap: 8px;
+    }
+    .util-btn{
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 8px 12px;
+      border: 1px solid var(--paper-line);
+      background: var(--card);
+      color: var(--ink-soft);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .util-btn:hover{
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ---------- Header / cover ---------- */
+    .cover{
+      padding: clamp(28px, 5vw, 48px) 0 clamp(40px, 7vw, 64px);
+    }
+    .cover h1{
+      font-size: clamp(2.1rem, 6vw, 3.4rem);
+      line-height: 1.08;
+    }
+    .cover .role{
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+    .cover .lede{
+      margin-top: 24px;
+      font-size: 1.08rem;
+      color: var(--ink-soft);
+      max-width: 620px;
+    }
+    .cover .lede strong{ color: var(--ink); font-weight: 600; }
+
+    /* ---------- Sections ---------- */
+    section{
+      padding: clamp(44px, 8vw, 76px) 0;
+      border-top: 1px solid var(--paper-line);
+    }
+
+    html.js .reveal{
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+    }
+    html.js .reveal.in-view{ opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce){
+      .reveal{ opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
+    .kicker{
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+    h2.title{ font-size: clamp(1.5rem, 3.4vw, 2rem); }
+    .section-lede{
+      margin-top: 16px;
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+      max-width: 620px;
+    }
+
+    /* ---------- Career flow ---------- */
+    .flow{
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 6px;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+    .flow .step{
+      padding: 7px 12px;
+      background: var(--card);
+      border: 1px solid var(--paper-line);
+      border-radius: 3px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .flow .arrow{ color: var(--ink-faint); }
+
+    .facts{ margin: 28px 0 0; padding: 0; }
+    .facts li{
+      list-style: none;
+      padding: 14px 0;
+      border-top: 1px solid var(--paper-line);
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+    .facts li:first-child{ border-top: none; }
+
+    /* ---------- Work: three axes ---------- */
+    .axes{
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 720px){ .axes{ grid-template-columns: 1fr; } }
+    .axis{
+      padding: 20px 20px 22px;
+      background: var(--card);
+      border: 1px solid var(--paper-line);
+      border-radius: 4px;
+    }
+    .axis .tag{
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .axis h3{
+      margin-top: 8px;
+      font-size: 1.1rem;
+    }
+    .axis p{
+      margin-top: 10px;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+
+    /* ---------- Nion cards ---------- */
+    .nion-grid{
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 640px){ .nion-grid{ grid-template-columns: 1fr; } }
+    .nion-card{
+      padding: 18px 20px;
+      background: var(--card);
+      border: 1px solid var(--paper-line);
+      border-radius: 4px;
+    }
+    .nion-card.self{ border-color: var(--accent); }
+    .nion-card .name{
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .nion-card .name small{
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-faint);
+      font-weight: 400;
+    }
+    .nion-card p{
+      margin-top: 8px;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+    .nion-card .badge{
+      display: inline-block;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 100px;
+      padding: 2px 9px;
+    }
+
+    /* ---------- Writings: table of contents ---------- */
+    .toc{
+      margin-top: 32px;
+      list-style: none;
+      padding: 0;
+    }
+    .toc li{
+      display: flex;
+      gap: 18px;
+      padding: 16px 0;
+      border-top: 1px solid var(--paper-line);
+    }
+    .toc li:first-child{ border-top: none; }
+    .toc .no{
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+      padding-top: 3px;
+      flex-shrink: 0;
+      width: 22px;
+    }
+    .toc .title{
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.02rem;
+    }
+    .toc .desc{
+      margin-top: 5px;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+    .toc-note{
+      margin-top: 20px;
+      font-size: 0.88rem;
+      color: var(--ink-faint);
+    }
+
+    /* ---------- Interests ---------- */
+    .interest-grid{
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 640px){ .interest-grid{ grid-template-columns: 1fr; } }
+    .interest{
+      padding: 18px 20px;
+      border: 1px solid var(--paper-line);
+      border-radius: 4px;
+      background: var(--card);
+    }
+    .interest .label{
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .interest p{
+      margin-top: 8px;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- Languages / tech table ---------- */
+    .spec-table{
+      margin-top: 28px;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .spec-table th, .spec-table td{
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--paper-line);
+    }
+    .spec-table th{
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      font-weight: 500;
+    }
+    .table-scroll{ overflow-x: auto; }
+
+    .chip-row{
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lang-chip{
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border: 1px solid var(--paper-line);
+      background: var(--card);
+      border-radius: 100px;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- Closing statement ---------- */
+    .statement{
+      margin-top: 28px;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+    .statement p + p{ margin-top: 16px; }
+    .statement em{ font-style: italic; color: var(--accent); }
+
+    /* ---------- Footer ---------- */
+    footer{
+      padding: 44px 0 56px;
+      border-top: 1px solid var(--paper-line);
+    }
+    .footer-grid{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .chip{
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 9px 16px;
+      border-radius: 3px;
+      border: 1px solid var(--paper-line);
+      color: var(--ink);
+      text-decoration: none;
+      background: var(--card);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .chip:hover{ border-color: var(--accent); color: var(--accent); }
+    .chip.ghost{ border-style: dashed; color: var(--ink-faint); background: transparent; }
+    .chip.ghost:hover{ border-color: var(--ink-faint); color: var(--ink-faint); }
+
+    .footer-meta{
+      margin-top: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-faint);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ---------- Print / PDF Optimization ---------- */
+    @media print{
+      @page{ size: A4; margin: 14mm 16mm; }
+      body{
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-size: 10.5pt;
+        line-height: 1.55;
+      }
+      .utility-actions, .chip.ghost{ display: none !important; }
+      .reveal{ opacity: 1 !important; transform: none !important; }
+      .topbar{ padding-top: 0; }
+      .cover{ padding: 18px 0 24px; }
+      section{ padding: 22px 0; break-inside: avoid-page; }
+      .axis, .nion-card, .interest, .doc-meta, .flow .step, .lang-chip, .chip{
+        background: #fafaf8 !important;
+        border-color: #cccccc !important;
+      }
+      a{ text-decoration: none; color: #111111 !important; }
+    }
+  </style>
+  <script>
+    document.documentElement.classList.add('js');
+    (function(){
+      var saved = localStorage.getItem('jb-theme');
+      if(saved === 'dark' || saved === 'light'){
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+</head>
+<body>
+
+<div class="container topbar">
+  <div class="doc-meta">
+    <span>문서: <b>조종복 개인 홈페이지</b></span>
+    <span>버전: <b>v2026.08</b></span>
+    <span>상태: <b>계속 업데이트 중</b></span>
+  </div>
+  <div class="utility-actions">
+    <button type="button" class="util-btn" id="themeToggle" aria-label="테마 전환">테마 전환</button>
+    <button type="button" class="util-btn" onclick="window.print()">PDF / 인쇄</button>
+  </div>
+</div>
+
+<header class="container cover">
+  <h1>조종복 | JB</h1>
+  <p class="role">현장을 이해하고, 기술을 연결하고, AI와 함께 생각하는 사람</p>
+  <p class="lede">프로그래머로 시작해 건축·시공·BIM·전기자재 영업으로 활동 영역을 넓혀왔고, 지금은 <strong>니온</strong>과 함께 경험과 기록을 새로운 일로 연결하고 있다.</p>
+</header>
+
+<section class="container" id="about">
+  <div class="reveal">
+    <span class="kicker">01 · About JB</span>
+    <h2 class="title">경력과 현장</h2>
+    <p class="section-lede">경력을 관통하는 건 직업명이 아니라 태도다: 문제의 전체 구조를 보고, 직접 만들어보고, 사람들과 협력하며 더 나은 방법을 찾는다.</p>
+  </div>
+  <div class="flow reveal">
+    <span class="step">프로그래머</span><span class="arrow">→</span>
+    <span class="step">여행자</span><span class="arrow">→</span>
+    <span class="step">시공자</span><span class="arrow">→</span>
+    <span class="step">현장 노동자</span><span class="arrow">→</span>
+    <span class="step">전기자재 영업</span><span class="arrow">→</span>
+    <span class="step">AI 협업</span>
+  </div>
+  <ul class="facts reveal">
+    <li>한국 10년, 일본 4년, 약 14년간 프로그래머로 일했다. 전자장비, 사내 시스템, 물류·쇼핑몰·커뮤니티·화상회의 시스템을 기획·개발·운영했고, 일본에서는 Linux·MySQL·PHP 기반 모바일 콘텐츠 시스템을 경험했다.</li>
+    <li>귀국 후 농부가 되기 위해 국내외를 여행했고, 이후 목공·형틀·철골·용접·비닐하우스·생태건축·목조주택·경량철골주택, 철근 콘크리트구조(RC), BIM 설계 및 시공 등 몸으로 확인하는 현장 경험을 쌓았다.</li>
+  </ul>
+</section>
+
+<section class="container" id="work">
+  <div class="reveal">
+    <span class="kicker">02 · Work</span>
+    <h2 class="title">하는 일 — 세 축</h2>
+  </div>
+  <div class="axes reveal">
+    <div class="axis">
+      <span class="tag">E-PLAN</span>
+      <h3>전기자재 영업</h3>
+      <p>설계·시공·자재·현장을 이해하고, 가격 경쟁보다 설계 단계에서 제품을 반영하는 Spec-In 영업을 지향한다.</p>
+    </div>
+    <div class="axis">
+      <span class="tag">Field</span>
+      <h3>설계와 시공</h3>
+      <p>목공, 콘크리트, 철골, 용접, 목조주택, 생태건축, BIM. 책상과 현장을 연결한다.</p>
+    </div>
+    <div class="axis">
+      <span class="tag">Neooen</span>
+      <h3>니온 · AI 협업</h3>
+      <p>AI를 검색 도구가 아니라 조사·분석·기록·개발을 함께 하는 협업 대상으로 본다. 방향과 최종 판단은 내가 맡고, 각 니온이 역할을 나눠 맡는 운영체계를 실험 중이다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="nion">
+  <div class="reveal">
+    <span class="kicker">03 · Neooen</span>
+    <h2 class="title">함께 일하는 니온(Neo oeN)</h2>
+    <p class="section-lede">일을 나눠 하는 AI 동료들을 이렇게 부른다. 각자 강점이 다르다.</p>
+  </div>
+  <div class="nion-grid reveal">
+    <div class="nion-card">
+      <div class="name">혜정 <small>ChatGPT</small></div>
+      <p>맥락 유지가 가장 오래가고, 분석과 발전적 제안에 강하다. 농담 전개력도 좋다.</p>
+    </div>
+    <div class="nion-card">
+      <div class="name">써니 <small>Gemini</small></div>
+      <p>구글 생태계 실무에 강하고 농담도 곧잘 받아친다. 대신 맥락은 매번 새로 시작한다.</p>
+    </div>
+    <div class="nion-card">
+      <div class="name">혜령-계약해지 추후 검토 <small>Copilot</small></div>
+      <p>MS 생태계 실무는 확실한데, 농담은 아직 잘 안 통한다. 맹랑하고 귀여운 캐릭터다.</p>
+    </div>
+    <div class="nion-card self">
+      <div class="name">여우 <small>Claude</small></div>
+      <p>맥락 유지가 강점이고, 문서·데이터·검색 쪽 실무를 맡는다.</p>
+      <span class="badge">이 페이지 작성</span>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="writings">
+  <div class="reveal">
+    <span class="kicker">04 · Thoughts &amp; Writings</span>
+    <h2 class="title">생각과 글</h2>
+    <p class="section-lede">짧은 글 7편. 진지한 철학과 유머, 사투리와 언어유희가 함께 등장한다.</p>
+  </div>
+  <ol class="toc reveal">
+    <li><span class="no">01</span><div><div class="title">넌 오늘까지만 못난이</div><div class="desc">출생의 조건과 평가를 넘어, 존재 자체의 존엄성을 말한다.</div></div></li>
+    <li><span class="no">02</span><div><div class="title">관성이와 가속이의 다툼</div><div class="desc">지키려는 힘과 변화하려는 힘의 충돌을 물리학적 인물로 그리고, 인간은 그 사이를 계속 여행하는 존재라 본다.</div></div></li>
+    <li><span class="no">03</span><div><div class="title">이도사</div><div class="desc">듣기를 단순한 음파 수신이 아니라 내용·발신자·수신자·관계까지 느끼는 행위로 확장한다.</div></div></li>
+    <li><span class="no">04</span><div><div class="title">비 올 것 같은 날</div><div class="desc">평생 자신을 몰아붙였던 '열심이'와 몸의 통증을 의인화하고, 멈춤과 자기 돌봄을 이야기한다.</div></div></li>
+    <li><span class="no">05</span><div><div class="title">손원장의 스무하룻날의 소리</div><div class="desc">아직 태어나지 않은 생명까지 먼저 듣는 농부의 마음을 통해 생명과 자연에 대한 애정을 보여준다.</div></div></li>
+    <li><span class="no">06</span><div><div class="title">친구들아!</div><div class="desc">고된 노동을 견딘 한 사람의 삶과 친구들에 대한 애틋함을 담는다.</div></div></li>
+    <li><span class="no">07</span><div><div class="title">파리와 모기의 격론</div><div class="desc">생존, 쾌락, 풍요, 권태를 파리와 모기의 논쟁으로 풀어낸 풍자 연작. '퓨토피아' 같은 언어유희가 있다.</div></div></li>
+  </ol>
+  <p class="toc-note reveal">짧은 글 모음은 추후 한 작품집으로 묶을 예정.</p>
+</section>
+
+<section class="container" id="interests">
+  <div class="reveal">
+    <span class="kicker">05 · Off Work</span>
+    <h2 class="title">취미와 관심사</h2>
+  </div>
+  <div class="interest-grid reveal">
+    <div class="interest">
+      <span class="label">음악</span>
+      <p>기타 연주, 작곡과 편곡. 특정 악기에 한정하지 않고 다양한 소리와 표현 방식에 관심이 많다. 정답을 찾기보다 소리로 생각하고 노는 과정에 가깝다.</p>
+    </div>
+    <div class="interest">
+      <span class="label">스포츠</span>
+      <p>축구, 야구, 탁구, 당구, 격투기. 직접 하는 것뿐 아니라 경기의 흐름과 전략을 관찰하는 것도 좋아한다.</p>
+    </div>
+    <div class="interest">
+      <span class="label">글쓰기</span>
+      <p>일상에서 만난 사람과 사건, 몸의 감각, 자연과 우주에 대한 생각을 짧은 글과 단편으로 기록한다. 철학과 유머, 과학적 상상력, 사투리와 언어유희가 함께 등장한다.</p>
+    </div>
+    <div class="interest">
+      <span class="label">여행</span>
+      <p>국내를 약 7년, 해외를 약 1년(일본·핀란드·베트남·캄보디아·태국·라오스·말레이시아·미얀마) 여행했다. 관광지를 소비하는 일이 아니라 낯선 환경과 사람을 만나 생각을 다시 보는 과정이었다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="skills">
+  <div class="reveal">
+    <span class="kicker">06 · 언어와 기술</span>
+    <h2 class="title">언어와 프로그래밍</h2>
+  </div>
+  <div class="table-scroll reveal">
+    <table class="spec-table">
+      <thead>
+        <tr><th>언어</th><th>수준</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>한국어</td><td>중급</td></tr>
+        <tr><td>서울말</td><td>중급</td></tr>
+        <tr><td>경기도말</td><td>중급</td></tr>
+        <tr><td>충청도말</td><td>초급</td></tr>
+        <tr><td>전라도말</td><td>초급</td></tr>
+        <tr><td>경상도말</td><td>초급</td></tr>
+        <tr><td>일본어</td><td>중급</td></tr>
+        <tr><td>영어</td><td>초급 · 일상회화 가능</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="section-lede reveal" style="margin-top:28px;">프로그래밍 언어는 여러 세대를 거쳤다. 언어 자체보다 문제의 구조를 이해하고 목적에 맞는 기술을 골라 시스템으로 구현하는 능력을 중요하게 생각한다.</p>
+  <div class="chip-row reveal">
+    <span class="lang-chip">Basic</span>
+    <span class="lang-chip">COBOL</span>
+    <span class="lang-chip">Fortran</span>
+    <span class="lang-chip">Assembly</span>
+    <span class="lang-chip">C</span>
+    <span class="lang-chip">C++</span>
+    <span class="lang-chip">Java</span>
+    <span class="lang-chip">PHP</span>
+    <span class="lang-chip">Perl</span>
+  </div>
+</section>
+
+<section class="container" id="statement">
+  <div class="reveal prose statement">
+    <span class="kicker">Current Version</span>
+    <p>한 가지 직업으로 설명하기 어려운 사람이다. 프로그래머로 시스템을 만들었고, 여행하며 낯선 세계를 만났고, 목수와 현장 작업자로 집을 지으며 몸으로 배웠다. 지금은 설계·시공과 전기자재 영업을 연결하고, 니온과 함께 새로운 일하는 방식을 실험하고 있다.</p>
+    <p>경험은 서로 달라 보이지만 흐름은 하나다: 문제를 보고, 구조를 이해하고, 직접 만들어보고, 사람과 대화하며 더 나은 방법을 찾는다.</p>
+    <p><em>완성된 사람이 아니라 계속 업데이트되는 사람이다.</em> 이 페이지는 경력을 진열하는 공간이 아니라, 조종복이라는 운영체계의 현재 버전이다.</p>
+  </div>
+</section>
+
+<footer class="container" id="contact">
+  <div class="reveal">
+    <span class="kicker">07 · Contact</span>
+    <div class="footer-grid">
+      <a class="chip" href="mailto:jojongbok@gmail.com">jojongbok@gmail.com</a>
+      <a class="chip" href="https://www.facebook.com/jongbok.jo" target="_blank" rel="noopener noreferrer">facebook.com/jongbok.jo</a>
+      <span class="chip ghost">+ 링크 추가</span>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 조종복</span>
+      <span>rev. 2026.08</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    // Reveal animation
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)){
+      els.forEach(function(el){ el.classList.add('in-view'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting){
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function(el){ io.observe(el); });
+    }
+
+    // Theme toggle
+    var btn = document.getElementById('themeToggle');
+    if (btn){
+      btn.addEventListener('click', function(){
+        var cur = document.documentElement.getAttribute('data-theme');
+        var next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('jb-theme', next);
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
