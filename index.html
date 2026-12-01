@@ -457,12 +457,14 @@
       a{ text-decoration: none; color: #111111 !important; }
     }
   </style>
-  <script>
+<script>
     document.documentElement.classList.add('js');
     (function(){
       var saved = localStorage.getItem('jb-theme');
-      if(saved === 'dark' || saved === 'light'){
-        document.documentElement.setAttribute('data-theme', saved);
+      if(saved === 'light'){
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
       }
     })();
   </script>
